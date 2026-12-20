@@ -1,0 +1,29 @@
+{
+  "name": "imdavidwang-weekly",
+  "version": "1.0.0",
+  "description": "David Wang 的个人周刊",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "deploy": "npm run build && wrangler pages deploy dist --project-name imdavidwang-weekly --branch main"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/bluestonemds/imdavidwang-weekly.git"
+  },
+  "keywords": [],
+  "author": "",
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/bluestonemds/imdavidwang-weekly/issues"
+  },
+  "homepage": "https://github.com/bluestonemds/imdavidwang-weekly#readme",
+  "private": true,
+  "dependencies": {
+    "astro": "^7.5.2"
+  },
+  "devDependencies": {
+    "wrangler": "^4.0.0"
+  }
+}

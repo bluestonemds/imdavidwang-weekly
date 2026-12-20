@@ -1,0 +1,24 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+export async function getStaticPaths() {
+  const issues = (await getCollection('issues')).sort((a,b) => b.data.number - a.data.number);
+  return issues.map((issue, index) => ({ params: { id: issue.id }, props: { issue, newer: issues[index - 1], older: issues[index + 1] } }));
+}
+const { issue, newer, older } = Astro.props;
+const { Content } = await render(issue);
+const date = issue.data.date.toISOString().slice(0,10);
+---
+<Base title={`${issue.data.title} | David Wang 的个人周刊`} description={issue.data.description}>
+  <article class="post">
+    <a class="back" href="/">← 全部周刊</a>
+    <p class="eyebrow">第 {issue.data.number} 期 · <time datetime={date}>{date}</time></p>
+    <h1>{issue.data.title}</h1>
+    <p class="post-description">{issue.data.description}</p>
+    <div class="prose"><Content /></div>
+    <nav class="post-navigation" aria-label="相邻周刊">
+      {newer && <a href={`/issues/${newer.id}/`}>← {newer.data.title}</a>}
+      {older && <a href={`/issues/${older.id}/`}>{older.data.title} →</a>}
+    </nav>
+  </article>
+</Base>

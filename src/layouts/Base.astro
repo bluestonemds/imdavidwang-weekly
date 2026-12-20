@@ -1,0 +1,40 @@
+---
+import '../styles/global.css';
+const { title = 'David Wang 的个人周刊', description = '记录每周值得关注的信息、技术和想法。' } = Astro.props;
+---
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content={description} />
+  <title>{title}</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="alternate" type="application/rss+xml" title="David Wang 的个人周刊" href="/rss.xml" />
+  <script is:inline>
+    const savedTheme = localStorage.getItem('weekly-theme');
+    if (savedTheme) document.documentElement.dataset.theme = savedTheme;
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/"><span class="brand-mark">DW</span><span>David Wang<span class="brand-small">WEEKLY</span></span></a>
+    <nav aria-label="网站导航">
+      <a href="/" aria-current={Astro.url.pathname === '/' ? 'page' : undefined}>周刊</a>
+      <a href="/about/" aria-current={Astro.url.pathname === '/about/' ? 'page' : undefined}>关于</a>
+      <a href="/rss.xml" title="RSS 订阅">RSS</a>
+      <button id="theme-toggle" type="button" aria-label="切换明暗主题" title="切换明暗主题">◐</button>
+    </nav>
+  </header>
+  <main><slot /></main>
+  <footer><span>© {new Date().getFullYear()} David Wang</span><a href="https://github.com/bluestonemds/imdavidwang-weekly" rel="noopener">GitHub ↗</a><a href="/rss.xml">RSS 订阅</a></footer>
+  <script>
+    document.querySelector('#theme-toggle')?.addEventListener('click', () => {
+      const root = document.documentElement;
+      const dark = root.dataset.theme === 'dark' || (!root.dataset.theme && matchMedia('(prefers-color-scheme: dark)').matches);
+      root.dataset.theme = dark ? 'light' : 'dark';
+      localStorage.setItem('weekly-theme', root.dataset.theme);
+    });
+  </script>
+</body>
+</html>

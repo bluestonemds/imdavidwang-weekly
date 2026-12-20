@@ -1,0 +1,42 @@
+---
+import Base from '../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+const issues = (await getCollection('issues')).sort((a,b) => b.data.number - a.data.number);
+const formatDate = (date: Date) => date.toISOString().slice(0,10);
+---
+<Base>
+  <section class="intro">
+    <p class="eyebrow">DAVID WANG / WEEKLY</p>
+    <h1>David Wang 的<br />个人周刊<span class="accent">.</span></h1>
+    <p class="intro-copy">记录每周值得关注的信息、技术和想法。<br />在不断变化的世界里，保持好奇。</p>
+    <a class="subscribe" href="/rss.xml">订阅周刊 <span>↗</span></a>
+  </section>
+  <section aria-labelledby="issues-heading">
+    <div class="section-heading"><h2 id="issues-heading">往期周刊</h2><span>{issues.length} 期</span></div>
+    <label class="search-label" for="issue-search">搜索周刊</label>
+    <input id="issue-search" type="search" placeholder="搜索标题或关键词…" />
+    <div class="issues">
+      {issues.map((issue) => <article class="issue" data-search={[issue.data.title, issue.data.description, ...issue.data.tags].join(' ').toLowerCase()}>
+        <a href={`/issues/${issue.id}/`} class="issue-link">
+          <div class="issue-number">No. {String(issue.data.number).padStart(3, '0')}</div>
+          <div class="issue-content"><h3>{issue.data.title}</h3><p>{issue.data.description}</p><span class="tags">{issue.data.tags.join(' · ')}</span></div>
+          <div class="issue-meta"><time datetime={formatDate(issue.data.date)}>{formatDate(issue.data.date)}</time><span aria-hidden="true">↗</span></div>
+        </a>
+      </article>)}
+    </div>
+    <p id="empty-results" hidden>没有找到符合条件的周刊。</p>
+  </section>
+  <script>
+    const input = document.querySelector<HTMLInputElement>('#issue-search');
+    input?.addEventListener('input', () => {
+      const query = input.value.trim().toLowerCase();
+      let matches = 0;
+      document.querySelectorAll<HTMLElement>('.issue').forEach((issue) => {
+        issue.hidden = !issue.dataset.search?.includes(query);
+        if (!issue.hidden) matches++;
+      });
+      const empty = document.querySelector<HTMLElement>('#empty-results');
+      if (empty) empty.hidden = matches > 0;
+    });
+  </script>
+</Base>
