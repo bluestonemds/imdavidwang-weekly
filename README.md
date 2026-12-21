@@ -19,3 +19,18 @@ npm run build
 项目名称为 `imdavidwang-weekly`，生产分支 `main`，构建命令 `npm run build`，输出目录 `dist`。Cloudflare Pages 已绑定 GitHub 仓库，推送 main 分支会自动部署。也可以使用 `npm run deploy`（需要已登录 Wrangler）。
 
 默认生产地址为 https://imdavidwang-weekly.pages.dev。
+
+## 阿里云 OSS 图片
+
+将图片上传到自己的 OSS Bucket，使用允许匿名读取的 HTTPS 图片访问域名（推荐自定义域名）。保持上传凭据仅在本地，网站无需 AccessKey。
+
+Markdown 支持两种写法：
+
+```markdown
+![图片说明](https://你的图片域名/weekly/001/example.jpg)
+![图片说明](oss:weekly/001/example.jpg)
+```
+
+第二种写法需要设置环境变量 `OSS_BASE_URL`，例如 `https://你的图片域名/`。在本地可创建被 Git 忽略的 `.env` 文件，在 Cloudflare Pages 的生产和预览环境中设置同名构建环境变量。
+
+图片会直接从 OSS 加载，页面使用懒加载。可按需在图片地址添加 OSS 处理参数，例如 `?x-oss-process=image/resize,w_1200/quality,q_85/format,webp`。
