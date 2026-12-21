@@ -41,6 +41,7 @@ function rehypeLazyImages() {
 }
 
 export default defineConfig({
+  site: 'https://weekly.imdavidwang.me',
   output: 'static',
   markdown: {
     processor: unified({

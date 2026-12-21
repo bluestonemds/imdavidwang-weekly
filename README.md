@@ -18,7 +18,7 @@ npm run build
 
 项目名称为 `imdavidwang-weekly`，生产分支 `main`，构建命令 `npm run build`，输出目录 `dist`。Cloudflare Pages 已绑定 GitHub 仓库，推送 main 分支会自动部署。也可以使用 `npm run deploy`（需要已登录 Wrangler）。
 
-默认生产地址为 https://imdavidwang-weekly.pages.dev。
+生产地址为 https://weekly.imdavidwang.me，Cloudflare Pages 默认地址为 https://imdavidwang-weekly.pages.dev。
 
 ## 阿里云 OSS 图片
 

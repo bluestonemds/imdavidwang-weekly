@@ -5,7 +5,7 @@ function escapeXml(value: string) {
 }
 
 export async function GET({ site }: { site?: URL }) {
-  const base = site ?? new URL('https://imdavidwang-weekly.pages.dev');
+  const base = site ?? new URL('https://weekly.imdavidwang.me');
   const issues = (await getCollection('issues')).sort((a,b) => b.data.number - a.data.number);
   const items = issues.map(({ id, data }) => {
     const url = new URL('/issues/' + id + '/', base).href;

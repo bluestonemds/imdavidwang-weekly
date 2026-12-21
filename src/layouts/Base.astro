@@ -9,6 +9,7 @@ const { title = 'David Wang 的个人周刊', description = '记录每周值得�
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="description" content={description} />
   <title>{title}</title>
+  <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="alternate" type="application/rss+xml" title="David Wang 的个人周刊" href="/rss.xml" />
   <script is:inline>
